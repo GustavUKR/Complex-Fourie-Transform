@@ -13,10 +13,15 @@ namespace Complex_Fourie_Transform
 {
     public partial class MainWindow : Window
     {
+        private readonly SignalModel signalModel;
+
         public MainWindow()
         {
             InitializeComponent();
-            NavList.SelectedIndex = 0; // Default to Setup
+
+            signalModel = new SignalModel();
+
+            NavList.SelectedIndex = 0;
         }
 
         private void NavList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -27,28 +32,17 @@ namespace Complex_Fourie_Transform
             switch (item.Content.ToString())
             {
                 case "Setup":
-                    MainContent.Content = CreateView("Setup View");
+                    MainContent.Content = new SetupView(signalModel);
                     break;
 
                 case "Calculation":
-                    MainContent.Content = CreateView("Calculation View");
+                    MainContent.Content = new CalculationView(signalModel);
                     break;
 
                 case "Results":
-                    MainContent.Content = CreateView("Results View");
+                    MainContent.Content = new ResultsView(signalModel);
                     break;
             }
-        }
-
-        private UIElement CreateView(string text)
-        {
-            return new TextBlock
-            {
-                Text = text,
-                FontSize = 28,
-                VerticalAlignment = VerticalAlignment.Center,
-                HorizontalAlignment = HorizontalAlignment.Center
-            };
         }
     }
 }

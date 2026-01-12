@@ -1,0 +1,34 @@
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Visual Studio settings
+.vs/
+.vscode/
+
+# Rider
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Copilot cache
+**/CopilotIndices/
+**/FileContentIndex/
+**/refint/
+**/DesignTimeBuild/
+
+# Publish output
+**/publish/
+
+# Logs
+*.log
+
+# Others
+*.db
+*.cache
